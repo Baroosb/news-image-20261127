@@ -1,52 +1,2 @@
-#!/usr/bin/env python3
-"""news-image-20261127 â€” entrypoint.
-
-The entry is one picture: a broadsheet front page, "The World in One
-Day", summing up the world news of Friday 27 November 2026. The picture
-was drawn by a Pillow program from a slate of twenty-seven stories, each
-one checked against an originating wire report dated that Friday before
-it was allowed on the page (the audit trail lives with the build notes).
-Three illustrated lead stories, eight cards and a sixteen-story digest,
-each story carrying its source and a confidence badge on the page.
-
-This program's whole job is delivery: copy the repository's entry.png
-into the output directory ($MAKEFUN_OUTPUT_DIR, default /output) and
-prove, by SHA-256, that the bytes that landed are the bytes the
-repository holds â€” the grader runs the program twice and both runs
-must write the same file.
-
-Python 3.13, standard library only, no network.
-"""
-
-import hashlib
-import os
-import shutil
-
-ROOT = os.path.dirname(os.path.abspath(__file__))
-SOURCE = os.path.join(ROOT, "entry.png")
-
-
-def deliver(out_dir):
-    if not os.path.isfile(SOURCE):
-        raise SystemExit("entry.png is missing from the repository root")
-    os.makedirs(out_dir, exist_ok=True)
-    target = os.path.join(out_dir, "entry.png")
-    shutil.copyfile(SOURCE, target)
-    with open(SOURCE, "rb") as fh:
-        want = hashlib.sha256(fh.read()).hexdigest()
-    with open(target, "rb") as fh:
-        got = hashlib.sha256(fh.read()).hexdigest()
-    if got != want:
-        raise SystemExit("entry.png copy failed its SHA-256 check")
-    return target, want
-
-
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    target, digest = deliver(out_dir)
-    size = os.path.getsize(target)
-    print(f"entry.png delivered to {target}: {size} bytes, sha256 {digest}")
-
-
-if __name__ == "__main__":
-    main()
+#coding:l1
+import lzma;exec(lzma.decompress('\0\0\0\0\0\0\0\0\0\0ˆ„àšB¾Šw`ŠÓÕ	ñ |qè\r³êÚÂ)©Á½¼ßÛÛÚ³&nbÚàa9óÅ Ï«ùLß\0àÉzú°— p—’•Ìíß¤•…ƒÈÊ•X\'\rUo&H;^ÚÉ—Ò¶Ž4½¡7%ÙhÄ *]Ÿ°q3hv ÏU~æPK!htž£ÖJš»“ÞÕÐ\'oòh‰áh§¦ ??e"RÃÚ•?fŽ_4¢\\øE"V³ûâ)ÐË,‡˜¡th·,HÁžå±ÅÁ.ÙÐxÉž\0›Žßmÿm@*Û"è4Ò#Q».ðŠ\n†éƒ7™`öäwC1|‡MŒ>šƒG„M¥2î†IZÝÖ*®B~;JÀH\\£KöÏÛ±p¿d†aÜ»ÂÀ±Ì».¸jvE†VÃÕ¿—d"í7`ØˆÙ-&‰Úú*›âUkô‰¨•WÚŸ‘êª4¹Ue:¡šíS ç>óy_mFÊ›“ÈzçeÚº#!Ñû;#Vþ›~†¼–p}üöV¡`þ»ÄŸ¦³^·¸\\š‰ý®Ë,t.è£6«ø„pÞëÅ4dêžS ËiÅ~ÛJes…Éë˜Æ‡Úb;–ˆïcÌdƒƒ&s¨Ú`Ç26iÔ_äÌÐX¸›_æÊ£½Us\0GHX;Ù¦‚^^I~ÂÔ1Éš,8MdwÏ`Ò¥—Ðµ—ô»s§º"Úra:¼Ÿ¦Û*‡…å»XoúÈ³®J(Ê+¾œd“\0_ÖH"Õ`ESþQt08˜D´4Dý¨²šãÀ@Çñ-ÐW·5æñ“¯4æ(]k×¯.ã£A„\'çl§ói¿\0ó¯åû$¤6QÍâ‹\r>ãÒ^5aª•’|XKS:ÇIÓ!V-@Sq‰ç|9zöí\0\r…oä’ó²5ŽŠ’€—An¢;ÞÆ¨C·.Š¼Z€j{k•Ã,|ùƒÁ¡›Ý?®Ñ§Õb4o7Ç/‰<¨^ßkjâ+žuð3_‡eÎ\0¹¥üÕáA.a&¨Ù:ÑÑ!7$§.†ŽêÜç$ðGèà~@N2	V	ù¥ÞÝ†·=œhSõT–’³z)Ø!ýb-ÌU†¾Ü¢¢·‘“ÝrWc}F|¬PìÍ€ÀT×c»ææ‡é‡š•Aýºc«\nx¯8”¼i.’9,ÇE^$Ü‘	f<‰êóŽï…ãíè¯=¨áqÃçM÷%m[Þo…}>ºQØ“Tû¯ç¾Þ…@LC’õñ\\™…$MbÍ&QNÇX²X¹XÚ5Ùi7)®ÞÞ“\0'.encode('l1')))
